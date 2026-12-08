@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Character and personality: тренажёр</title>
+<meta name="claude:search" content="Тренажёр английской лексики по теме «Характер и личность»: карточки, тесты с выбором ответа и ввод перевода в обе стороны (EN–RU). Есть темы: качества, идиомы, типы людей. Похож на Quizlet.">
+<style>
+:root{--bg:#eef3f2;--card:#fff;--ink:#14272b;--mute:#566b6e;--ac:#0f5c5c;--acink:#fff;--mk:#ffd84d;--ok:#1b7a43;--bad:#b3261e;--ln:#c9d6d4;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a1c;--card:#172629;--ink:#e6efee;--mute:#92a8a9;--ac:#6fd0c8;--acink:#0b1a1b;--mk:#6b5a10;--ok:#5ccf8b;--bad:#ff8a80;--ln:#2c4144;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a1c;--card:#172629;--ink:#e6efee;--mute:#92a8a9;--ac:#6fd0c8;--acink:#0b1a1b;--mk:#6b5a10;--ok:#5ccf8b;--bad:#ff8a80;--ln:#2c4144;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:560px;margin:0 auto;padding:24px 16px 48px}
+h1{font:700 28px/1.2 Georgia,"Times New Roman",serif;margin:8px 0}
+h2{font-size:14px;font-weight:600;color:var(--mute);margin:24px 0 8px}
+.sub{color:var(--mute);margin:0}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.chip{border:1.5px solid var(--ln);background:var(--card);border-radius:99px;padding:8px 16px}
+.chip[aria-pressed="true"]{background:var(--ac);color:var(--acink);border-color:var(--ac)}
+.modes{display:grid;gap:10px}
+.mode{display:flex;flex-direction:column;text-align:left;border:1.5px solid var(--ln);background:var(--card);border-radius:12px;padding:14px 16px}
+.mode span{color:var(--mute);font-size:14px}
+.mode:hover{border-color:var(--ac)}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.bar{flex:1;height:6px;border-radius:3px;background:var(--ln);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ac);transition:width .2s}
+.cnt{font-size:14px;color:var(--mute);min-width:48px;text-align:right}
+.link{border:0;background:none;color:var(--mute);text-decoration:underline;padding:4px}
+.card{background:var(--card);border:1.5px solid var(--ln);border-radius:16px;padding:32px 20px;min-height:170px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px}
+.dir{font-size:13px;color:var(--mute)}
+.word{font:700 30px/1.3 Georgia,"Times New Roman",serif;background:linear-gradient(transparent 62%,var(--mk) 62%);padding:0 4px;overflow-wrap:anywhere}
+.ans{font-size:22px;color:var(--ac);font-weight:600;overflow-wrap:anywhere}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{border:1.5px solid var(--ln);background:var(--card);border-radius:12px;padding:12px 16px;text-align:left}
+.opt:not(:disabled):hover{border-color:var(--ac)}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,var(--card))}
+.btns{display:flex;gap:10px;margin-top:16px}
+.btn{flex:1;border:0;border-radius:12px;padding:13px 16px;background:var(--ac);color:var(--acink);font-weight:600}
+.btn.alt{background:var(--card);color:var(--ink);border:1.5px solid var(--ln)}
+input{width:100%;box-sizing:border-box;font:inherit;font-size:18px;padding:12px 14px;border:1.5px solid var(--ln);border-radius:12px;background:var(--card);color:var(--ink);margin-top:16px}
+.fb{margin-top:12px;font-weight:600}.fb.good{color:var(--ok)}.fb.wrong{color:var(--bad)}
+.big{font:700 44px/1 Georgia,serif;margin:8px 0}
+ul{padding:0;list-style:none;margin:8px 0}
+li{padding:8px 0;border-bottom:1px solid var(--ln)}
+li span{color:var(--mute)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const RAW={adj:`reliable|надёжный
+creative|творческий
+tactful|тактичный
+tolerant|терпимый
+honest|честный
+diligent|прилежный, усердный
+lively|энергичный
+cheerful|жизнерадостный
+versatile|разносторонний
+inquisitive|любознательный
+patient|терпеливый
+down-to-earth|практичный, приземлённый
+polite|вежливый
+conscientious|добросовестный
+decisive|решительный
+generous|щедрый
+independent|независимый
+frank|откровенный
+courageous|смелый, отважный
+fair|справедливый
+calm|спокойный
+loyal|преданный
+witty|остроумный
+modest|скромный
+wise|мудрый
+amusing|забавный
+charming|обаятельный
+considerate|заботливый, внимательный
+outgoing|общительный
+sincere|искренний
+sensitive|чувствительный
+reserved|сдержанный
+assertive|напористый, уверенный в себе
+ambitious|амбициозный
+arrogant|высокомерный
+moody|капризный, переменчивый
+selfish|эгоистичный
+stubborn|упрямый
+bossy|властный
+extravagant|расточительный
+boastful|хвастливый
+idle|ленивый, праздный
+gloomy|мрачный
+hard-working|трудолюбивый
+deceitful|лживый
+thrifty|бережливый
+timid|робкий
+cowardly|трусливый
+rude|грубый
+boring|скучный
+forgetful|забывчивый
+untidy|неопрятный
+gentle|нежный, мягкий
+impulsive|импульсивный
+punctual|пунктуальный
+dreamy|мечтательный
+jealous|ревнивый
+envious|завистливый
+fearless|бесстрашный
+bold|дерзкий
+sociable|общительный
+gregarious|компанейский
+snobbish|надменный, чванливый
+shrewd|проницательный
+cunning|хитрый
+sly|лукавый
+hypocritical|лицемерный
+gifted|одарённый
+vain|тщеславный
+cruel|жестокий
+vulnerable|уязвимый
+persistent|настойчивый
+pragmatic|прагматичный
+tactless|бестактный
+unreliable|ненадёжный
+unselfish|бескорыстный
+impatient|нетерпеливый
+intolerant|нетерпимый
+indecisive|нерешительный
+dishonest|нечестный
+unfair|несправедливый
+disobedient|непослушный
+naïve|наивный
+eccentric|чудаковатый
+blunt|резкий
+stingy|жадный
+miserly|скаредный
+nosy|назойливо любопытный
+pushy|назойливый, навязчивый
+easy-going|спокойный, лёгкий в общении
+two-faced|двуличный
+even-tempered|уравновешенный
+absent-minded|рассеянный
+tight-fisted|скупой
+strong-willed|волевой
+hot-tempered|вспыльчивый
+warm-hearted|добросердечный
+narrow-minded|ограниченный
+broad-minded|широких взглядов
+level-headed|здравомыслящий
+pig-headed|тупоголовый
+self-confident|уверенный в себе
+irresponsible|безответственный`,
+idm:`to be a shoulder to cry on|быть «жилеткой», выслушать и поддержать
+to do things on the spur of the moment|делать что-то спонтанно, без раздумий
+to speak one’s mind|говорить то, что думаешь
+to be the life and soul of the party|быть душой компании
+to see things in black and white|видеть всё в чёрно-белом свете
+to bottle up one’s feelings|держать чувства в себе
+to lose one’s temper|выйти из себя
+to keep one’s temper|сохранять спокойствие
+to have a memory like a sieve|иметь плохую память
+to put oneself in sb’s shoes|поставить себя на место другого
+to have sb in stitches|сильно рассмешить кого-то
+to liven sth up|оживить что-либо
+to go on about sth|твердить одно и то же
+to stand up to sb|дать отпор кому-то
+to stand out|выделяться
+to show off|хвастаться
+to keep oneself to oneself|держаться особняком
+to know one’s own mind|знать, чего хочешь
+to have one’s head in the clouds|витать в облаках
+to have one’s feet firmly on the ground|стоять твёрдо на ногах, быть практичным`,
+ppl:`an early bird|жаворонок
+a killjoy|зануда, портящий веселье
+a worrywart|вечно переживающий человек
+a busybody|человек, который суёт нос в чужие дела
+a chatter-box|болтун
+a go-getter|энергичный человек, добивающийся успеха
+a cold fish|холодный, бесчувственный человек
+an armchair critic|диванный критик
+a poker face|невозмутимое лицо
+a couch potato|ленивец перед телевизором
+a wet blanket|тот, кто портит настроение
+a know-it-all|всезнайка
+a pain in the neck|заноза, раздражающий человек
+a tough cookie|крепкий орешек
+a cheapskate|скряга, жадина`};
+const D={};for(const k in RAW)D[k]=RAW[k].split('\n').map(l=>{const[en,ru]=l.split('|');return{en,ru}});
+const A=document.getElementById('app');
+const s={deck:'all',dir:'m',mode:'',q:[],i:0,ok:0,bad:[],f:false,done:false};
+const sh=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const n=t=>t.toLowerCase().replace(/ё/g,'е').replace(/[’']/g,'').replace(/[^a-zа-я0-9\- ]/g,' ').replace(/\s+/g,' ').trim();
+const pool=()=>s.deck==='all'?Object.values(D).flat():D[s.deck];
+
+function menu(){
+  const ch=(k,v,l)=>`<button class="chip" aria-pressed="${s[k]===v}" data-k="${k}" data-v="${v}">${l}</button>`;
+  const md=(m,t,d)=>`<button class="mode" data-m="${m}"><b>${t}</b><span>${d}</span></button>`;
+  A.innerHTML=`<h1>Character and personality</h1><p class="sub">Выбрано слов и выражений: ${pool().length}</p>
+  <h2>Тема</h2><div class="row">${ch('deck','all','Всё')}${ch('deck','adj','Качества')}${ch('deck','idm','Идиомы')}${ch('deck','ppl','Типы людей')}</div>
+  <h2>Направление</h2><div class="row">${ch('dir','e','EN → RU')}${ch('dir','r','RU → EN')}${ch('dir','m','Вперемешку')}</div>
+  <h2>Режим</h2><div class="modes">${md('cards','Карточки','Переверни карточку и оцени себя')}${md('quiz','Тест','15 вопросов, 4 варианта ответа')}${md('type','Ввод ответа','15 вопросов, перевод вводишь сам')}</div>`;
+}
+function start(mode,items){
+  s.mode=mode;
+  const src=items||(mode==='cards'?sh(pool()):sh(pool()).slice(0,15));
+  s.q=src.map(x=>({en:x.en,ru:x.ru,d:s.dir==='m'?(Math.random()<.5?'e':'r'):s.dir}));
+  s.i=0;s.ok=0;s.bad=[];s.f=false;s.done=false;show();
+}
+function check(x,t){
+  t=n(t);if(!t)return false;
+  if(x.d==='e')return x.ru.split(',').some(c=>{c=n(c);return c&&(c===t||(t.length>3&&(c.includes(t)||t.includes(c))))});
+  const f=v=>n(v).replace(/^(to|a|an) /,'').replace(/-/g,' ');
+  return f(x.en)===f(t);
+}
+function show(){
+  if(s.i>=s.q.length)return result();
+  const x=s.q[s.i],e=x.d==='e',p=e?x.en:x.ru,ans=e?x.ru:x.en;
+  let h=`<div class="top"><button class="link" data-a="menu">Выйти</button><div class="bar"><i style="width:${s.i/s.q.length*100}%"></i></div><div class="cnt">${s.i+1} / ${s.q.length}</div></div>
+  <div class="card"><div class="dir">${e?'English → русский':'Русский → English'}</div><div class="word">${p}</div>${s.mode==='cards'&&s.f?`<div class="ans">${ans}</div>`:''}</div>`;
+  if(s.mode==='cards'){
+    h+=s.f?`<div class="btns"><button class="btn alt" data-a="dont">Не знаю</button><button class="btn" data-a="know">Знаю</button></div>`:`<div class="btns"><button class="btn" data-a="flip">Показать ответ</button></div>`;
+  }else if(s.mode==='quiz'){
+    x.o=x.o||sh([ans,...sh(pool().filter(y=>y.ru!==x.ru)).slice(0,3).map(y=>e?y.ru:y.en)]);
+    h+=`<div class="opts">${x.o.map((o,k)=>{const c=s.done?(o===ans?' good':(k===x.p?' wrong':'')):'';return `<button class="opt${c}" data-a="opt" data-i="${k}" ${s.done?'disabled':''}>${o}</button>`}).join('')}</div>`;
+    if(s.done)h+=`<div class="btns"><button class="btn" data-a="next">Дальше</button></div>`;
+  }else{
+    h+=`<input id="inp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${e?'Перевод на русский':'Перевод на английский'}" ${s.done?'disabled value="'+(x.t||'').replace(/"/g,'&quot;')+'"':''}>`;
+    if(s.done)h+=`<div class="fb ${x.r?'good':'wrong'}">${x.r?'Верно':'Правильный ответ: '+ans}</div><div class="btns"><button class="btn" data-a="next">Дальше</button></div>`;
+    else h+=`<div class="btns"><button class="btn alt" data-a="skip">Не знаю</button><button class="btn" data-a="check">Проверить</button></div>`;
+  }
+  A.innerHTML=h;
+  const i=document.getElementById('inp');if(i&&!s.done)i.focus();
+}
+function mark(g){const x=s.q[s.i];g?s.ok++:s.bad.push({en:x.en,ru:x.ru});}
+function result(){
+  const N=s.q.length,b=s.bad;
+  A.innerHTML=`<h1>Готово</h1><div class="big">${s.ok} из ${N}</div><p class="sub">${b.length?'Над этим стоит ещё поработать:':'Без ошибок. Можно брать другую тему.'}</p>
+  <ul>${b.map(x=>`<li>${x.en} <span>— ${x.ru}</span></li>`).join('')}</ul>
+  <div class="btns">${b.length?'<button class="btn" data-a="retry">Повторить ошибки</button>':''}<button class="btn alt" data-a="menu">В меню</button></div>`;
+}
+A.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  const a=t.dataset.a,x=s.q[s.i];
+  if(t.dataset.k){s[t.dataset.k]=t.dataset.v;return menu();}
+  if(t.dataset.m)return start(t.dataset.m);
+  if(a==='menu')return menu();
+  if(a==='retry')return start(s.mode,s.bad);
+  if(a==='flip'){s.f=true;return show();}
+  if(a==='know'||a==='dont'){mark(a==='know');s.i++;s.f=false;return show();}
+  if(a==='opt'){x.p=+t.dataset.i;const ans=x.d==='e'?x.ru:x.en;mark(x.o[x.p]===ans);s.done=true;return show();}
+  if(a==='check'||a==='skip'){const v=document.getElementById('inp').value;x.t=a==='skip'?'':v;x.r=a==='skip'?false:check(x,v);mark(x.r);s.done=true;return show();}
+  if(a==='next'){s.i++;s.done=false;return show();}
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'){const b=A.querySelector('[data-a="next"]')||A.querySelector('[data-a="check"]')||A.querySelector('[data-a="flip"]');if(b){e.preventDefault();b.click();}}
+  else if(/^[1-4]$/.test(e.key)&&e.target.tagName!=='INPUT'){const o=A.querySelectorAll('.opt')[+e.key-1];if(o&&!o.disabled)o.click();}
+  else if(e.key===' '&&e.target.tagName!=='INPUT'&&e.target.tagName!=='BUTTON'){const b=A.querySelector('[data-a="flip"]');if(b){e.preventDefault();b.click();}}
+});
+menu();
+</script>
+</body>
+</html>
